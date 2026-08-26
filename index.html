@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>कन्हैयालाल उज्जैनिया | वार्ड 28 - पार्षद उम्मीदवार</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    screens: {
+                        'tv': '1920px', /* Added for TV/Ultra-wide responsiveness */
+                    },
+                    colors: {
+                        bjpGreen: '#185334',
+                        bjpSaffron: '#F47216',
+                        darkGreen: '#0f3622',
+                        lightBg: '#f8fafc'
+                    },
+                    fontFamily: {
+                        hindi: ['"Noto Sans Devanagari"', 'sans-serif'],
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 3s infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Noto Sans Devanagari', sans-serif; overflow-x: hidden; }
+        html { scroll-behavior: smooth; }
+        
+        /* Floating Buttons */
+        .mobile-fab-container { position: fixed; bottom: 20px; right: 20px; z-index: 50; display: flex; flex-direction: column; gap: 10px; }
+        .fab-btn { width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(0,0,0,0.3); color: white; font-size: 24px; transition: transform 0.3s; border: 2px solid white; }
+        .fab-btn:hover { transform: scale(1.1); }
+        .fab-whatsapp { background-color: #25D366; }
+        .fab-call { background-color: #F47216; }
+
+        /* Ticker Animation */
+        .ticker-wrap { overflow: hidden; background-color: #F47216; color: white; padding: 5px 0; white-space: nowrap; box-sizing: border-box; }
+        .ticker { display: inline-block; padding-left: 100%; animation: ticker 20s linear infinite; font-weight: 600; font-size: 14px; }
+        @keyframes ticker { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-100%, 0, 0); } }
+        
+        /* Responsive alignment fix for the flower logo */
+        #logo2 {
+            height: 35px;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 8px;
+            margin-bottom: 6px;
+        }
+        @media (min-width: 1920px) {
+            #logo2 { height: 50px; margin-right: 12px; }
+        }
+    </style>
+</head>
+<body class="bg-lightBg text-gray-800 antialiased font-hindi">
+
+    <!-- News Ticker -->
+    <div class="ticker-wrap tv:py-3">
+        <div class="ticker tv:text-xl">
+            वार्ड 28 के विकास के लिए कटिबद्ध — आपका अपना उम्मीदवार: कन्हैयालाल उज्जैनिया — चुनाव चिह्न 'कमल का फूल' पर बटन दबाकर भारी मतों से विजयी बनाएं।
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-white shadow-md border-b-4 border-bjpSaffron transition-all duration-300">
+        <div class="container mx-auto px-4 lg:px-8 tv:px-12 py-3 tv:py-5 flex justify-between items-center tv:max-w-[1800px]">
+            
+            <!-- Logo & Name -->
+            <div class="flex items-center space-x-3 gap-3 tv:gap-5">
+                <div class="w-14 h-14 tv:w-20 tv:h-20 rounded-full border-2 border-bjpGreen overflow-hidden bg-white flex-shrink-0 shadow-sm p-1">
+                    <img src="Bharatiya_Janata_Party_logo.svg.png" alt="BJP Logo" class="w-full h-full object-contain">
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl tv:text-4xl font-bold text-bjpGreen leading-tight">कन्हैयालाल उज्जैनिया</h1>
+                    <p class="text-sm tv:text-xl font-bold text-bjpSaffron">वार्ड 28</p>
+                </div>
+            </div>
+
+            <!-- Desktop & TV Nav -->
+            <nav class="hidden md:flex space-x-6 tv:space-x-12 text-base tv:text-2xl font-semibold text-darkGreen">
+                <a href="#home" class="hover:text-bjpSaffron transition transform hover:-translate-y-1 block">होम</a>
+                <a href="#about" class="hover:text-bjpSaffron transition transform hover:-translate-y-1 block">परिचय</a>
+                <a href="#message" class="hover:text-bjpSaffron transition transform hover:-translate-y-1 block">मेरा संदेश</a>
+                <a href="#priorities" class="hover:text-bjpSaffron transition transform hover:-translate-y-1 block">प्राथमिकताएं</a>
+                <a href="#vote" class="hover:text-bjpSaffron transition transform hover:-translate-y-1 block">अपील</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-2xl text-bjpGreen focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Nav -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 py-2 shadow-inner absolute w-full">
+            <a href="#home" class="block py-3 text-darkGreen font-semibold border-b border-gray-100">होम</a>
+            <a href="#about" class="block py-3 text-darkGreen font-semibold border-b border-gray-100">परिचय</a>
+            <a href="#message" class="block py-3 text-darkGreen font-semibold border-b border-gray-100">मेरा संदेश</a>
+            <a href="#priorities" class="block py-3 text-darkGreen font-semibold border-b border-gray-100">प्राथमिकताएं</a>
+            <a href="#vote" class="block py-3 text-darkGreen font-semibold">अपील</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative bg-white pt-10 pb-16 lg:pt-20 lg:pb-24 tv:pt-32 tv:pb-40 overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 tv:w-96 tv:h-96 bg-bjpSaffron opacity-10 rounded-bl-full pointer-events-none" data-aos="fade-down-left" data-aos-duration="1500"></div>
+        <div class="absolute bottom-0 left-0 w-40 h-40 tv:w-72 tv:h-72 bg-bjpGreen opacity-10 rounded-tr-full pointer-events-none" data-aos="fade-up-right" data-aos-duration="1500"></div>
+        
+        <div class="container mx-auto px-4 lg:px-8 tv:px-12 flex flex-col-reverse lg:flex-row items-center gap-10 tv:gap-20 tv:max-w-[1800px]">
+            <!-- Text Content -->
+            <div class="lg:w-3/5 text-center lg:text-left z-10" data-aos="fade-right" data-aos-duration="1000">
+                <span class="inline-block py-1 px-4 tv:py-2 tv:px-6 rounded-full bg-orange-100 text-bjpSaffron font-bold text-sm tv:text-xl mb-4 border border-orange-200 shadow-sm animate-pulse">
+                    <i class="fas fa-star text-xs tv:text-lg mr-1"></i> भारतीय जनता पार्टी प्रत्याशी
+                </span>
+                <h2 class="text-4xl md:text-5xl lg:text-6xl tv:text-8xl font-extrabold text-bjpGreen mb-4 tv:mb-8 leading-tight">
+                    वार्ड 28 के लिए <br/> <span class="text-bjpSaffron">कन्हैयालाल उज्जैनिया</span>
+                </h2>
+                <p class="text-xl md:text-2xl tv:text-4xl text-gray-600 font-semibold mb-8 tv:mb-12 italic">
+                    "ईमानदार नेतृत्व • सशक्त वार्ड"
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 tv:gap-8">
+                    <a href="tel:+919261201778" class="bg-bjpGreen hover:bg-darkGreen text-white text-lg tv:text-2xl font-bold py-3 px-8 tv:py-4 tv:px-12 rounded-full shadow-lg transition transform hover:scale-105 flex items-center justify-center gap-2">
+                        <i class="fas fa-phone-alt"></i> समर्थन दें
+                    </a>
+                    <a href="#priorities" class="bg-white border-2 border-bjpSaffron text-bjpSaffron hover:bg-orange-50 text-lg tv:text-2xl font-bold py-3 px-8 tv:py-4 tv:px-12 rounded-full shadow transition transform hover:scale-105 text-center">
+                        संकल्प पत्र
+                    </a>
+                </div>
+            </div>
+
+            <!-- Candidate Image -->
+            <div class="lg:w-2/5 flex justify-center z-10" data-aos="fade-left" data-aos-duration="1000">
+                <div class="relative">
+                    <div class="absolute inset-0 bg-bjpSaffron rounded-full transform translate-x-4 translate-y-4 opacity-20"></div>
+                    <!-- Fixed mobile aspect ratio (w-64 h-64) so rounded-full makes a perfect circle -->
+                    <img src="abc.jpg" alt="कन्हैयालाल उज्जैनिया" class="relative w-64 h-64 md:w-96 md:h-96 tv:w-[500px] tv:h-[500px] object-cover rounded-full border-4 border-white shadow-2xl z-10 bg-gray-100">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Message from Candidate -->
+    <section id="message" class="py-16 tv:py-28 bg-gray-50 border-t border-gray-200 relative overflow-hidden">
+        <div class="container mx-auto px-4 lg:px-8 tv:px-12 tv:max-w-[1800px]">
+            <div class="max-w-4xl tv:max-w-7xl mx-auto bg-white rounded-2xl shadow-xl border border-gray-100 p-8 md:p-12 tv:p-20 relative" data-aos="zoom-in" data-aos-duration="800">
+                <i class="fas fa-quote-left text-6xl tv:text-9xl text-gray-200 absolute top-6 left-6 tv:top-10 tv:left-10 z-0"></i>
+                <div class="relative z-10 text-center">
+                    <h3 class="text-3xl tv:text-5xl font-bold text-bjpSaffron mb-6 tv:mb-10">मेरा संदेश</h3>
+                    <p class="text-lg md:text-xl tv:text-3xl text-gray-700 leading-relaxed font-medium italic mb-6 tv:mb-10">
+                        "प्रिय वार्ड 28 वासियों, मेरा हमेशा से यही लक्ष्य रहा है कि हमारा वार्ड हर बुनियादी सुविधा से संपन्न हो। आपका विश्वास ही मेरी ताकत है। मैं आपको विश्वास दिलाता हूँ कि आपके हर सुख-दुख में मैं हमेशा आपके साथ खड़ा रहूँगा और वार्ड के विकास में कोई कसर नहीं छोड़ूंगा।"
+                    </p>
+                    <h4 class="text-xl tv:text-3xl font-bold text-bjpGreen">- कन्हैयालाल उज्जैनिया</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Candidate -->
+    <section id="about" class="py-16 tv:py-28 bg-white">
+        <div class="container mx-auto px-4 lg:px-8 tv:px-12 tv:max-w-[1800px]">
+            <div class="max-w-5xl tv:max-w-full mx-auto flex flex-col lg:flex-row gap-10 tv:gap-20 items-center">
+                <div class="lg:w-1/2" data-aos="fade-right">
+                    <h3 class="text-3xl tv:text-5xl font-bold text-bjpGreen mb-6 tv:mb-10 border-l-4 border-bjpSaffron pl-4">
+                        उम्मीदवार का परिचय
+                    </h3>
+                    <div class="space-y-5 tv:space-y-8 text-gray-700 text-lg tv:text-2xl leading-relaxed font-medium">
+                        <p>कन्हैयालाल उज्जैनिया जी पिछले कई वर्षों से वार्ड 28 में एक समर्पित सामाजिक कार्यकर्ता के रूप में अपनी पहचान बना चुके हैं। उन्होंने हमेशा जमीनी स्तर पर जुड़कर आमजन की समस्याओं को गहराई से समझा है और उनके समाधान के लिए निरंतर प्रयास किया है। उनकी लगन और अनुभव उन्हें प्रशासनिक एवं स्थानीय कार्यों की गहरी समझ प्रदान करते हैं।</p>
+                        <p>वार्ड 28 केवल उनका कार्यक्षेत्र नहीं, बल्कि उनका परिवार है। हर छोटे-बड़े स्थानीय संकट में उन्होंने हमेशा आगे बढ़कर निस्वार्थ भाव से लोगों की मदद की है। चाहे युवाओं को जागरूक करना हो या बुजुर्गों का सम्मान, उनका एक ही लक्ष्य है — हर वार्डवासी की आवाज़ बनना और क्षेत्र का सर्वांगीण विकास करना।</p>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 w-full" data-aos="fade-left">
+                    <div class="bg-gray-100 p-6 tv:p-12 rounded-lg border-t-4 border-bjpGreen shadow-inner">
+                        <h4 class="text-xl tv:text-3xl font-bold text-darkGreen mb-4 tv:mb-8"><i class="fas fa-bullseye text-bjpSaffron mr-2"></i> मुख्य दृष्टिकोण</h4>
+                        <ul class="list-none space-y-3 tv:space-y-6 tv:text-xl">
+                            <li class="flex items-start gap-2 tv:gap-4"><i class="fas fa-check-circle text-bjpGreen mt-1 tv:mt-2"></i> <span class="font-semibold text-gray-800">ईमानदार और पारदर्शी कार्यप्रणाली।</span></li>
+                            <li class="flex items-start gap-2 tv:gap-4"><i class="fas fa-check-circle text-bjpGreen mt-1 tv:mt-2"></i> <span class="font-semibold text-gray-800">24x7 जनता के लिए उपलब्धता।</span></li>
+                            <li class="flex items-start gap-2 tv:gap-4"><i class="fas fa-check-circle text-bjpGreen mt-1 tv:mt-2"></i> <span class="font-semibold text-gray-800">सरकारी योजनाओं का सीधा लाभ जनता तक पहुँचाना।</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ward Priorities Grid -->
+    <section id="priorities" class="py-16 tv:py-28 bg-gray-50 border-t border-gray-200">
+        <div class="container mx-auto px-4 lg:px-8 tv:px-12 tv:max-w-[1800px]">
+            <h3 class="text-3xl md:text-4xl tv:text-6xl font-bold text-center text-bjpGreen mb-12 tv:mb-20" data-aos="fade-up">वार्ड 28 की प्राथमिकताएं</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 tv:gap-12">
+                <!-- Card 1 -->
+                <div class="bg-white p-8 tv:p-12 rounded-xl border-b-4 border-transparent hover:border-bjpSaffron shadow-md hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 tv:w-24 tv:h-24 bg-orange-100 rounded-full flex items-center justify-center text-3xl tv:text-5xl text-bjpSaffron mb-6 tv:mb-8 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-road"></i>
+                    </div>
+                    <h4 class="text-xl tv:text-3xl font-bold text-bjpGreen mb-3 tv:mb-5">सड़क निर्माण एवं मरम्मत</h4>
+                    <p class="text-gray-600 tv:text-xl">वार्ड की सभी प्रमुख व संपर्क सड़कों को गड्ढा-मुक्त करना और जहाँ आवश्यकता हो वहाँ नई सड़कों का निर्माण करवाना।</p>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="bg-white p-8 tv:p-12 rounded-xl border-b-4 border-transparent hover:border-bjpSaffron shadow-md hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 tv:w-24 tv:h-24 bg-orange-100 rounded-full flex items-center justify-center text-3xl tv:text-5xl text-bjpSaffron mb-6 tv:mb-8 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-faucet-drip"></i>
+                    </div>
+                    <h4 class="text-xl tv:text-3xl font-bold text-bjpGreen mb-3 tv:mb-5">स्वच्छ पेयजल की व्यवस्था</h4>
+                    <p class="text-gray-600 tv:text-xl">हर घर तक साफ और मीठे पानी की सुचारू आपूर्ति सुनिश्चित करना, पानी की किल्लत को हमेशा के लिए दूर करना।</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-8 tv:p-12 rounded-xl border-b-4 border-transparent hover:border-bjpSaffron shadow-md hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 tv:w-24 tv:h-24 bg-orange-100 rounded-full flex items-center justify-center text-3xl tv:text-5xl text-bjpSaffron mb-6 tv:mb-8 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h4 class="text-xl tv:text-3xl font-bold text-bjpGreen mb-3 tv:mb-5">बेहतर लाइट व्यवस्था</h4>
+                    <p class="text-gray-600 tv:text-xl">वार्ड की हर गली और चौराहे पर पर्याप्त स्ट्रीट लाइट की व्यवस्था ताकि रात के समय भी सुरक्षा बनी रहे।</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white p-8 tv:p-12 rounded-xl border-b-4 border-transparent hover:border-bjpSaffron shadow-md hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 tv:w-24 tv:h-24 bg-orange-100 rounded-full flex items-center justify-center text-3xl tv:text-5xl text-bjpSaffron mb-6 tv:mb-8 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-broom"></i>
+                    </div>
+                    <h4 class="text-xl tv:text-3xl font-bold text-bjpGreen mb-3 tv:mb-5">नाली एवं सफाई व्यवस्था</h4>
+                    <p class="text-gray-600 tv:text-xl">नियमित कचरा उठान और जलभराव की समस्या से निपटने के लिए नालियों की गहरी सफाई व दुरुस्तीकरण।</p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="bg-white p-8 tv:p-12 rounded-xl border-b-4 border-transparent hover:border-bjpSaffron shadow-md hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-16 h-16 tv:w-24 tv:h-24 bg-orange-100 rounded-full flex items-center justify-center text-3xl tv:text-5xl text-bjpSaffron mb-6 tv:mb-8 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <h4 class="text-xl tv:text-3xl font-bold text-bjpGreen mb-3 tv:mb-5">पार्क एवं हरियाली</h4>
+                    <p class="text-gray-600 tv:text-xl">स्थानीय पार्कों का जीर्णोद्धार, बच्चों के खेलने के लिए झूले और स्वच्छ, हरे-भरे वातावरण का निर्माण करना।</p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="bg-white p-8 tv:p-12 rounded-xl border-b-4 border-transparent hover:border-bjpSaffron shadow-md hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group" data-aos="fade-up" data-aos-delay="600">
+                    <div class="w-16 h-16 tv:w-24 tv:h-24 bg-orange-100 rounded-full flex items-center justify-center text-3xl tv:text-5xl text-bjpSaffron mb-6 tv:mb-8 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4 class="text-xl tv:text-3xl font-bold text-bjpGreen mb-3 tv:mb-5">जन-समस्याओं का समाधान</h4>
+                    <p class="text-gray-600 tv:text-xl">वार्डवासियों की समस्याओं को सुनने के लिए नियमित जनसंवाद और प्रशासन के सहयोग से त्वरित समाधान।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vote Appeal -->
+    <section id="vote" class="py-16 tv:py-28 bg-bjpSaffron text-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PGNpcmNsZSBjeD0iMTAiIGN5PSIxMCIgcj0iMiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==')]"></div>
+        <div class="container mx-auto px-4 lg:px-8 tv:px-12 relative z-10 text-center tv:max-w-[1800px]" data-aos="zoom-in">
+            <h3 class="text-4xl md:text-5xl tv:text-7xl font-extrabold mb-6 tv:mb-12 drop-shadow-md">आपका एक वोट, वार्ड की तस्वीर बदल सकता है</h3>
+            <div class="inline-flex items-center justify-center bg-white text-bjpGreen rounded-full px-8 py-4 tv:px-16 tv:py-8 mb-8 tv:mb-12 shadow-2xl transform hover:scale-105 transition">
+                
+                <div class="text-left">
+                    <p class="text-sm tv:text-2xl font-bold text-gray-500 uppercase tracking-wider">चुनाव चिह्न</p>
+                    <p class="text-3xl tv:text-5xl font-extrabold text-bjpGreen flex items-center justify-center"><img id="logo2" src="Bharatiya_Janata_Party_logo.svg.png"> का फूल</p>
+                </div>
+            </div>
+            <p class="text-2xl tv:text-4xl font-bold">आने वाले चुनाव में कमल के सामने वाला बटन दबाकर भारी मतों से विजयी बनाएं।</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-darkGreen text-white py-12 tv:py-20 border-t-8 border-bjpSaffron">
+        <div class="container mx-auto px-4 lg:px-8 tv:px-12 text-center md:text-left grid grid-cols-1 md:grid-cols-3 gap-10 tv:gap-20 items-center md:items-start tv:max-w-[1800px]">
+            <div class="flex flex-col items-center md:items-start">
+                <div class="w-20 h-20 tv:w-32 tv:h-32 bg-white rounded-full p-2 mb-4 tv:mb-6 flex items-center justify-center">
+                    <img src="Bharatiya_Janata_Party_logo.svg.png" style="overflow: hidden ;height: 50px;" alt="BJP Logo" class="w-full h-full object-contain">
+                </div>
+                <h4 class="text-2xl tv:text-4xl font-bold mb-1 tv:mb-3">कन्हैयालाल उज्जैनिया</h4>
+                <p class="text-bjpSaffron font-bold text-lg tv:text-2xl">वार्ड 28</p>
+            </div>
+            
+            <div class="text-center md:text-left">
+                <h4 class="text-xl tv:text-3xl font-bold mb-4 tv:mb-8 border-b-2 border-gray-600 pb-2 inline-block">मुख्य लिंक</h4>
+                <ul class="space-y-3 tv:space-y-5 text-gray-300 font-semibold tv:text-xl">
+                    <li><a href="#about" class="hover:text-bjpSaffron transition"><i class="fas fa-angle-right mr-2"></i>परिचय</a></li>
+                    <li><a href="#priorities" class="hover:text-bjpSaffron transition"><i class="fas fa-angle-right mr-2"></i>प्राथमिकताएं</a></li>
+                    <li><a href="#message" class="hover:text-bjpSaffron transition"><i class="fas fa-angle-right mr-2"></i>मेरा संदेश</a></li>
+                </ul>
+            </div>
+            
+            <div class="text-center md:text-left">
+                <h4 class="text-xl tv:text-3xl font-bold mb-4 tv:mb-8 border-b-2 border-gray-600 pb-2 inline-block">संपर्क करें</h4>
+                <p class="text-gray-200 mb-3 tv:mb-6 text-lg tv:text-2xl font-bold">
+                    <i class="fas fa-phone-alt text-bjpSaffron mr-3"></i> +91 92612 01778
+                </p>
+                <div class="flex justify-center md:justify-start space-x-5 tv:space-x-8 mt-6 tv:mt-10">
+               <a href="https://www.facebook.com/share/1EwYCmRwU8/" class="w-10 h-10 tv:w-16 tv:h-16 rounded-full bg-gray-700 flex items-center justify-center hover:bg-blue-600 transition tv:text-2xl"><i class="fab fa-facebook-f"></i></a>
+               <a href="https://www.instagram.com/kanu.ujjineya1989?igsi=dGU4ZWhieGxlaDFr" class="w-10 h-10 tv:w-16 tv:h-16 rounded-full bg-gray-700 flex items-center justify-center hover:bg-pink-600 transition tv:text-2xl"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center text-gray-400 text-sm tv:text-xl mt-10 tv:mt-16 border-t border-gray-700 pt-6 tv:pt-10">
+            &copy; 2026 कन्हैयालाल उज्जैनिया, वार्ड 28. सर्वाधिकार सुरक्षित।
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div class="mobile-fab-container md:hidden">
+        <a href="https://wa.me/919261201778?text=नमस्कार%20कन्हैयालाल%20जी," class="fab-btn fab-whatsapp" target="_blank" aria-label="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="tel:+919261201778" class="fab-btn fab-call" aria-label="Call">
+            <i class="fas fa-phone-alt"></i>
+        </a>
+    </div>
+
+    <!-- AOS Library Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true, 
+            offset: 100, 
+            duration: 800, 
+        });
+
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
